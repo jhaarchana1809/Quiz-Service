@@ -1,0 +1,74 @@
+package com.archana.service;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+import org.jspecify.annotations.Nullable;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.archana.model.Question;
+import com.archana.model.QuestionWrapper;
+import com.archana.model.Quiz;
+import com.archana.model.Response;
+
+import com.archana.repository.QuizRepo;
+@Service
+public class QuizService {
+	
+	@Autowired
+	QuizRepo quizRepo;
+	
+	@Autowired
+//	QuestionRepo questionRepo;
+	
+
+	public void createQuiz(String category, Integer numberOfQuestion, String title) {
+		// TODO Auto-generated method stub
+		
+//		List<Question> ques = questionRepo.findRandomQuestionByCategory(category, numberOfQuestion);
+//		
+//		Quiz quiz= new Quiz();
+//		quiz.setTitle(title);
+//		quiz.setQuestions(ques);
+//		
+//		quizRepo.save(quiz);
+		
+	}
+
+
+	public List<QuestionWrapper> getAllQuiz(Integer id) {
+		// TODO Auto-generated method stub
+		
+		//Optional<Quiz> quiz = quizRepo.findById(id);
+		//List<Question> questions = quiz.get().getQuestions();
+		List<QuestionWrapper> qwList=new ArrayList<QuestionWrapper>();
+		
+//		for(Question q: questions)
+//		{
+//			QuestionWrapper qw= new QuestionWrapper(q.getId(), q.getQuestionTitle(), q.getOption1(), q.getOption2(), q.getOption3(), q.getOption4());
+//			qwList.add(qw);
+//		}
+		
+		return qwList;
+	}
+
+
+	public Integer calculateScore(Integer id, List<Response> response) {
+		// TODO Auto-generated method stub
+		
+		Optional<Quiz> quiz = quizRepo.findById(id);
+		List<Question> questions = quiz.get().getQuestions();
+		int i=0;
+		int right= 0;
+		for(Response res : response)
+		{
+			if(res.getAnswer().equals(questions.get(i++).getRightAnswer()))
+				right++;
+		}
+		
+		return right;
+	}
+
+}
